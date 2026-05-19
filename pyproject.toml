@@ -1,0 +1,33 @@
+[project]
+name = "flight-data-s3-ingest"
+version = "0.1.0"
+description = "FastAPI service that ingests ADS-B Exchange historical flight data into AWS S3."
+readme = "README.md"
+authors = [
+    {name = "Marcus Rodrigues", email = "marcus@themagnagroupsa.com"},
+]
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+minversion = "7.0"
+addopts = "-p no:warnings"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "C", "B", "UP"]
+ignore = []
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
